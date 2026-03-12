@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Driver Tracker</title>
+</head>
+
+<body>
+
+<h2>Driver GPS Tracker</h2>
+<button onclick="startTracking()">Start Route</button>
+
+<script>
+
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const API_KEY = "YOUR_ANON_KEY";
+
+function startTracking(){
+
+navigator.geolocation.watchPosition(async function(pos){
+
+let lat = pos.coords.latitude;
+let lng = pos.coords.longitude;
+
+await fetch(SUPABASE_URL + "/rest/v1/vehicles?id=eq.1",{
+
+method:"PATCH",
+
+headers:{
+"apikey":API_KEY,
+"Content-Type":"application/json",
+"Prefer":"return=minimal"
+},
+
+body:JSON.stringify({
+latitude:lat,
+longitude:lng
+})
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
